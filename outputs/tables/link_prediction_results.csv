@@ -1,0 +1,6 @@
+rank,method,auc,average_precision,precision_at_5,precision_at_10,precision_at_20,recall_at_10,user_average_precision,n_users_evaluated,correct_slots,unique_correct_edges,is_baseline
+1,adamic_adar,0.9953,0.9942,0.3445,0.2565,0.1776,0.5489,0.4518,3198,8202,5558,False
+2,jaccard,0.9946,0.993,0.3245,0.2488,0.1737,0.51,0.4202,3198,7956,4869,False
+3,common_neighbors,0.9945,0.9924,0.333,0.2509,0.1748,0.5346,0.4351,3198,8025,5489,False
+4,degree_product,0.8308,0.8459,0.0041,0.0061,0.0091,0.0065,0.0134,3198,195,195,True
+5,random,0.4937,0.4971,0.0014,0.0016,0.0017,0.0022,0.0032,3198,51,51,True

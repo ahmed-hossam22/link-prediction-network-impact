@@ -1,0 +1,4 @@
+budget,edges_added,modularity_recomputed,modularity_fixed_partition,average_clustering,transitivity,average_shortest_path,gini_degree,max_degree
+0.005,441,0.83405,0.83425,0.60701,0.53115,,0.54339,1045
+0.01,882,0.83355,0.83375,0.60816,0.54161,,0.54526,1045
+0.02,1765,0.83245,0.83264,0.61016,0.56113,,0.54882,1045

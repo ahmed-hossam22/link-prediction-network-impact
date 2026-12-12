@@ -1,0 +1,61 @@
+==============================================================================
+STEP 1 - MODEL THE NETWORK AS A GRAPH  (lecture 8)
+==============================================================================
+G = (V, E) built with NetworkX:  |V| = 4,039   |E| = 88,234
+
+1.1  Adjacency list vs. sparse adjacency matrix
+     adjacency list :     1.80 MB   (176,468 neighbour entries)
+     CSR matrix     :     5.40 MB   (176,468 non-zeros)
+     What these two numbers count: the peak of tracemalloc during construction, i.e. the
+     bytes allocated for the container plus its contents, excluding the graph object
+     itself (which both representations share) and excluding the interpreter's baseline.
+     They are not sys.getsizeof() sums, which would miss the per-integer and per-pointer
+     overhead that dominates a Python list of lists.
+                   operation adjacency_list sparse_csr_matrix better  measurement
+            memory footprint        1.80 MB           5.40 MB   list single build
+     sum of degrees (1 call)       0.111 ms          0.177 ms   list    best of 5
+  neighbour test (per query)        0.90 us           7.12 us   list    best of 5
+common neighbours (per pair)        3.97 us         105.44 us   list    best of 5
+    -> wrote outputs/tables/adjacency_repr_comparison.csv  (4 rows)
+
+1.2  Network statistics
+     Adaptation for an undirected network: strong and weak connectivity are notions for
+     directed graphs, so neither is used here. The graph is undirected, so plain connected
+     components are reported: there is 1 of them,
+     holding all 4,039 nodes.
+                               metric     value                                             note
+                            nodes |V|     4,039                            people in the network
+                            edges |E|    88,234                    friendship pairs (undirected)
+                              density  0.010820           share of possible pairs that are edges
+                   average degree <k>    43.691                          mean friends per person
+                        median degree      25.0                       half the people have fewer
+                     min / max degree  1 / 1045   the biggest hub is node 107, with 1045 friends
+            degree standard deviation     52.41                           spread around the mean
+       average clustering coefficient    0.6055 mean share of a person's friends who are friends
+                  global transitivity    0.5192             closed triangles / connected triples
+                            triangles 1,612,010                          closed friend triangles
+                 degree assortativity    0.0636         tendency of similar-degree nodes to link
+                 connected components         1                        largest holds 4,039 nodes
+                average shortest path     3.693                mean hops between reachable pairs
+                             diameter         8                            longest shortest path
+expected clustering of a G(n,p) graph   0.01082             same n and m, edges placed at random
+      clustering / random expectation     56.0x          how far the graph is from random mixing
+    -> wrote outputs/tables/network_stats.csv  (16 rows)
+    -> wrote outputs/figures/fig01_degree_distribution.png
+
+Interpretation: the distribution is heavy-tailed (no formal power-law test is claimed;
+the log-binned slope is descriptive) -- most people have
+25 friends or fewer while a handful reach 1045,
+so the mean degree (43.7) is far above the median. The slope of the
+log-log tail is -1.44 for k >= 10: a few hubs carry a large share of the edges,
+which is why a degree-based seed strategy is worth testing in Step 5.
+
+1.3  Numbers behind the network-vs-platform paragraph
+     clustering 0.606 vs 0.01082 expected at random  ->  56x
+     degree assortativity +0.064 (positive: popular people link to popular people)
+     the top 1% of nodes (degree >= 200) touch 6.4% of all edge endpoints
+     the file is a union of 10 ego networks: node 0 is one ego with degree 347,
+     while the biggest hub is node 107 with 1045. The ten neighbourhoods overlap,
+     so 'who is central' partly reflects how the sample was drawn, not only friendship.
+     average shortest path 3.69 hops, diameter 8: the graph is a small world
+    -> wrote outputs/tables/summary_02_graph_model.json

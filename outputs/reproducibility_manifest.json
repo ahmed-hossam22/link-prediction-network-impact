@@ -1,0 +1,210 @@
+{
+  "run_id": "2026-12-12T17:13:06",
+  "clean_run": true,
+  "clean_run_definition": "true only when the first segment of this manifest started with no outputs/tables/*.csv and an empty data/processed/",
+  "dataset": "ego-Facebook (SNAP), facebook_combined.txt",
+  "dataset_sha256": "f41c026ed8af3cc3359f1ca5573d0605fb09ae0eefa34544b820fd8c6e2ef296",
+  "versions": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "networkx": "3.4.2",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.9"
+  },
+  "parameters": {
+    "DATASET_NAME": "ego-Facebook",
+    "DATASET_URL": "https://snap.stanford.edu/data/facebook_combined.txt.gz",
+    "DIVERSITY_QUOTA": 0.5,
+    "HIDDEN_FRACTION": 0.1,
+    "IMPACT_FRACTION": 0.01,
+    "K_MAX": 20,
+    "K_REPORT": 10,
+    "LAYOUT_ITERATIONS": 50,
+    "LECTURE_CENTRALITY": 9,
+    "LECTURE_COMMUNITIES": 10,
+    "LECTURE_GRAPH_THEORY": 8,
+    "LECTURE_LINK_PREDICTION": 6,
+    "MC_RUNS": 200,
+    "NEGATIVE_FRACTION": 0.1,
+    "N_REWIRES": 10,
+    "PRECISION_AT": 10,
+    "P_MAIN": 0.05,
+    "P_SENSITIVITY": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "QUOTA_GRID": [
+      0.0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "SEED": 42,
+    "SENSITIVITY_BUDGETS": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "SPLIT_SEEDS": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ]
+  },
+  "segments": 5,
+  "segments_list": [
+    {
+      "index": 1,
+      "started_at": "2026-12-12T17:13:06",
+      "requested_steps": [
+        "00",
+        "01",
+        "02"
+      ],
+      "phases_run": [
+        "00_download_data.py",
+        "01_preprocess.py",
+        "02_graph_model.py",
+        "02b_layout.py"
+      ],
+      "status": "ok",
+      "clean_at_start": true,
+      "seconds": 52.9
+    },
+    {
+      "index": 2,
+      "started_at": "2026-12-12T17:14:08",
+      "requested_steps": [
+        "03"
+      ],
+      "phases_run": [
+        "03_centrality.py"
+      ],
+      "status": "ok",
+      "clean_at_start": false,
+      "seconds": 101.2
+    },
+    {
+      "index": 3,
+      "started_at": "2026-12-12T17:15:55",
+      "requested_steps": [
+        "04"
+      ],
+      "phases_run": [
+        "04_communities.py"
+      ],
+      "status": "ok",
+      "clean_at_start": false,
+      "seconds": 65.7
+    },
+    {
+      "index": 4,
+      "started_at": "2026-12-12T17:17:04",
+      "requested_steps": [
+        "05",
+        "06"
+      ],
+      "phases_run": [
+        "05_link_prediction.py",
+        "06_diffusion.py"
+      ],
+      "status": "ok",
+      "clean_at_start": false,
+      "seconds": 48.0
+    },
+    {
+      "index": 5,
+      "started_at": "2026-12-12T17:17:59",
+      "requested_steps": [
+        "07"
+      ],
+      "phases_run": [
+        "07_impact.py"
+      ],
+      "status": "ok",
+      "clean_at_start": false,
+      "seconds": 80.3
+    }
+  ],
+  "phases_expected": [
+    "00_download_data.py",
+    "01_preprocess.py",
+    "02_graph_model.py",
+    "02b_layout.py",
+    "03_centrality.py",
+    "04_communities.py",
+    "05_link_prediction.py",
+    "06_diffusion.py",
+    "07_impact.py"
+  ],
+  "phases_missing": [],
+  "phases": [
+    {
+      "phase": "00_download_data.py",
+      "what": "acquire the SNAP ego-Facebook network",
+      "status": "ok",
+      "seconds": 0.2
+    },
+    {
+      "phase": "01_preprocess.py",
+      "what": "clean, keep the largest component, hide 10% of the edges",
+      "status": "ok",
+      "seconds": 3.0
+    },
+    {
+      "phase": "02_graph_model.py",
+      "what": "Step 1 - graph model, statistics, degree distribution",
+      "status": "ok",
+      "seconds": 12.0
+    },
+    {
+      "phase": "02b_layout.py",
+      "what": "cache the spring layout (checksum keyed)",
+      "status": "ok",
+      "seconds": 37.1
+    },
+    {
+      "phase": "03_centrality.py",
+      "what": "Step 2 - four centrality measures, bridge nodes, layout",
+      "status": "ok",
+      "seconds": 100.6
+    },
+    {
+      "phase": "04_communities.py",
+      "what": "Step 3 - Louvain, rewired null model, homophily",
+      "status": "ok",
+      "seconds": 64.9
+    },
+    {
+      "phase": "05_link_prediction.py",
+      "what": "Step 4 - three scores plus two baselines, AUC and Precision@10",
+      "status": "ok",
+      "seconds": 44.9
+    },
+    {
+      "phase": "06_diffusion.py",
+      "what": "Step 5 - Independent Cascade, four seed strategies",
+      "status": "ok",
+      "seconds": 2.6
+    },
+    {
+      "phase": "07_impact.py",
+      "what": "Step 6 - add the recommendations and re-measure everything",
+      "status": "ok",
+      "seconds": 79.8
+    }
+  ],
+  "all_phases_ok": true,
+  "all_phases_ok_definition": "every recorded phase status is ok, every segment is ok, and phases_missing is empty",
+  "last_segment_seconds": 80.3,
+  "external_dependencies": [
+    "LibreOffice (headless) for PDF conversion",
+    "an Arabic-capable font for the study guide",
+    "pytest for tests/ (optional, not needed by the pipeline)"
+  ]
+}

@@ -1,0 +1,14 @@
+# Core pipeline
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+networkx==3.4.2
+scikit-learn==1.7.2
+matplotlib==3.10.9
+
+# Report generation (DOCX); the PDF is produced by LibreOffice
+python-docx==1.2.0
+
+# Optional: an alternative Louvain implementation. The pipeline uses
+# networkx.community.louvain_communities, so this is not required.
+# python-louvain==0.16

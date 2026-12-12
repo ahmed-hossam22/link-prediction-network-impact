@@ -1,0 +1,6 @@
+method,auc_mean,auc_sd,average_precision_mean,average_precision_sd,precision_at_5_mean,precision_at_5_sd,precision_at_10_mean,precision_at_10_sd,precision_at_20_mean,precision_at_20_sd,recall_at_10_mean,recall_at_10_sd,user_average_precision_mean,user_average_precision_sd,unique_correct_edges_mean,unique_correct_edges_sd
+adamic_adar,0.995,0.0003,0.9937,0.0003,0.3434,0.0048,0.254,0.0031,0.1755,0.0018,0.5457,0.005,0.4464,0.0062,5511.8,44.5
+common_neighbors,0.9941,0.0003,0.9919,0.0004,0.3332,0.0044,0.2484,0.0029,0.1728,0.0016,0.5285,0.0057,0.4294,0.0059,5437.6,44.8
+jaccard,0.9939,0.0004,0.9918,0.001,0.3275,0.0053,0.2474,0.0029,0.1727,0.0017,0.5076,0.0053,0.4192,0.006,4859.8,29.4
+degree_product,0.8274,0.0052,0.8417,0.0066,0.0044,0.0004,0.006,0.0008,0.0087,0.0006,0.0069,0.0009,0.0135,0.0005,190.8,23.5
+random,0.4937,0.0,0.4971,0.0,0.0016,0.0002,0.0015,0.0001,0.0015,0.0001,0.0024,0.0003,0.0033,0.0002,49.2,2.2

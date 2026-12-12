@@ -1,0 +1,84 @@
+==============================================================================
+STEP 5 - INFORMATION DIFFUSION  (lectures 1 and 8)
+==============================================================================
+Graph: n = 4,039  m = 88,234   communities: 14
+Monte Carlo runs per (strategy, k, p): 200   k = 1 .. 20
+Direction assumption: the network is undirected, so a message spreads both ways
+along a friendship edge. Seeds count as activated; coverage counts the communities
+among the activated nodes, including the seeds' own.
+
+5.0  Toy checks: percolation implementation against the literal cascade
+                                             case  literal  percolation  expected  pass
+                   6-cycle, p=0 (nothing spreads)        1            1         1  True
+                6-cycle, p=1 (everything spreads)        6            6         6  True
+two 3-paths, p=1, seed 0 (stays in its component)        3            3         3  True
+                              4-path, p=0, seed 1        1            1         1  True
+     p = 0 and p = 1 are the two boundary cases: with p = 0 only the seeds are
+     active, with p = 1 the whole component is, and both implementations agree.
+
+5.1  Seed sets (first 10 of each nested ordering)
+     top_degree             [107, 1684, 1912, 3437, 0, 2543, 2347, 1888, 1800, 1663]
+     top_betweenness        [107, 1684, 3437, 1912, 1085, 0, 698, 567, 58, 428]
+     community_proportional [1684, 3437, 483, 107, 1912, 0, 917, 2543, 2839, 686]
+     the proportional rule puts one seat in each of the 14 largest communities
+     before any community gets a second seat, which is what it should do while k < 14.
+
+5.2  Expected spread and coverage
+    [p = 0.01 took 0.3 s]
+     p = 0.01: done
+    [p = 0.05 took 0.3 s]
+     p = 0.05: done
+    [p = 0.1 took 0.3 s]
+     p = 0.1: done
+    -> wrote outputs/tables/diffusion_expected_spread.csv  (240 rows)
+
+5.3  Table at k = 10
+     p               strategy  k  mean_spread  sd_spread  ci95_spread  coverage  ci95_coverage
+0.0100             top_degree 10     302.3200    56.2200       7.7900    0.7407         0.0088
+0.0100 community_proportional 10     266.7700    70.2600       9.7400    0.8325         0.0078
+0.0100        top_betweenness 10     237.6400    88.9800      12.3300    0.8218         0.0086
+0.0100                 random 10     109.2800    98.0900      13.5900    0.5350         0.0147
+0.0500 community_proportional 10    2219.0500    47.2600       6.5500    0.9329         0.0048
+0.0500        top_betweenness 10    2197.0500    52.7500       7.3100    0.9329         0.0048
+0.0500             top_degree 10    2156.3600    46.3500       6.4200    0.8729         0.0060
+0.0500                 random 10    2052.9000   191.9900      26.6100    0.8982         0.0087
+0.1000 community_proportional 10    3041.5500    29.6300       4.1100    0.9514         0.0047
+0.1000        top_betweenness 10    3034.3600    44.2500       6.1300    0.9514         0.0047
+0.1000                 random 10    2952.1000   114.1200      15.8200    0.9300         0.0070
+0.1000             top_degree 10    2943.7000    59.8900       8.3000    0.9032         0.0065
+    -> wrote outputs/tables/diffusion_k10.csv  (12 rows)
+    -> wrote outputs/tables/diffusion_paired.csv  (36 rows)
+
+5.4  Paired comparisons (common random numbers, 200 paired runs)
+     p  k                          comparison  mean_diff    ci95  significant
+0.0100 10                 top_degree - random   193.0400 14.0000         True
+0.0100 10 community_proportional - top_degree   -35.5500  7.3900         True
+0.0100 10        top_betweenness - top_degree   -64.6800 10.7500         True
+0.0500 10                 top_degree - random   103.4700 25.6600         True
+0.0500 10 community_proportional - top_degree    62.6900  3.1700         True
+0.0500 10        top_betweenness - top_degree    40.6800  4.9300         True
+0.1000 10                 top_degree - random    -8.4000 14.3000        False
+0.1000 10 community_proportional - top_degree    97.8500  7.0900         True
+0.1000 10        top_betweenness - top_degree    90.6700  7.7900         True
+
+5.5  Cross-check on the real graph: literal cascade vs percolation
+     p = 0.05, top-10 degree seeds, 12 runs each
+       literal cascade      mean 2159.0   [2126, 2193, 2096, 2140, 2120, 2242, 2095, 2231, 2137, 2130, 2203, 2195]
+       percolation shortcut mean 2148.8   [2064, 2244, 2170, 2216, 2112, 2129, 2182, 2091, 2142, 2141, 2124, 2170]
+       the two differ by 0.5% because the literal loop draws a fresh number per attempt while percolation fixes one
+       draw per edge; on an undirected edge used both ways that is the same event.
+    -> wrote outputs/tables/diffusion_crosscheck.csv  (12 rows)
+    -> wrote outputs/figures/fig05_expected_spread_vs_k.png
+    -> wrote outputs/figures/fig05b_communities_reached_vs_k.png
+
+5.6  Reading the curves
+     p = 0.05, k = 10: top degree                   2156.4 +- 6.4 nodes   coverage  87.3%
+     p = 0.05, k = 10: top betweenness              2197.1 +- 7.3 nodes   coverage  93.3%
+     p = 0.05, k = 10: proportional per community   2219.1 +- 6.5 nodes   coverage  93.3%
+     p = 0.05, k = 10: random                       2052.9 +- 26.6 nodes   coverage  89.8%
+     p = 0.01: degree 302 vs random 109  (ratio 2.77)
+     p = 0.10: degree 2944 vs random 2952  -> the ordering reverses at high p
+     No epidemic-threshold claim is asserted here: the threshold of bond percolation on
+     an undirected graph is not simply 1/<k> for a heavy-tailed degree sequence, so the
+     report treats the p-dependence as measured, not derived.
+    -> wrote outputs/tables/summary_06_diffusion.json

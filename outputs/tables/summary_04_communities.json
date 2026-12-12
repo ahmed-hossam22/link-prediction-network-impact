@@ -1,0 +1,58 @@
+{
+  "n_communities": 14,
+  "modularity_Q": 0.8347311599777993,
+  "internal_edge_share": 0.9614661015028221,
+  "internal_edges": 84834,
+  "sizes": [
+    554,
+    548,
+    457,
+    432,
+    423,
+    354,
+    323,
+    237,
+    226,
+    206,
+    127,
+    73,
+    60,
+    19
+  ],
+  "largest_community_size": 554,
+  "largest_community_share": 0.13716266402574895,
+  "rewired_Q_mean": 0.11500969523380922,
+  "rewired_Q_sd": 0.0013061650905329069,
+  "rewired_ncomm_mean": 9.1,
+  "rewired_internal_share_mean": 0.25201169617154384,
+  "rewired_internal_share_real_partition_mean": 0.22021669651154885,
+  "analytic_expected_internal_share": 0.12673494152502263,
+  "modularity_z": 551.0187570932159,
+  "mc_p_value": 0.09090909090909091,
+  "mc_b_ge": 0,
+  "rewired_Q_min": 0.1128056209352817,
+  "rewired_Q_max": 0.11705473236741411,
+  "swaps": 88234,
+  "mixing_sensitivity_range": 0.00136,
+  "mixing_sensitivity": [
+    {
+      "swaps_per_edge": 0.25,
+      "swaps": 22058,
+      "modularity_Q": 0.48225
+    },
+    {
+      "swaps_per_edge": 1,
+      "swaps": 88234,
+      "modularity_Q": 0.11495
+    },
+    {
+      "swaps_per_edge": 4,
+      "swaps": 352936,
+      "modularity_Q": 0.11359
+    }
+  ],
+  "most_closed_community": 9,
+  "most_closed_share": 0.9982381072237604,
+  "most_porous_community": 13,
+  "most_porous_share": 0.8269230769230769
+}

@@ -1,0 +1,22 @@
+{
+  "n_nodes": 4039,
+  "n_edges": 88234,
+  "density": 0.010819963503439287,
+  "avg_degree": 43.69101262688784,
+  "median_degree": 25.0,
+  "max_degree": 1045,
+  "min_degree": 1,
+  "avg_clustering": 0.6055467186200871,
+  "transitivity": 0.5191742775433075,
+  "assortativity": 0.06357722918564943,
+  "triangles": 1612010,
+  "avg_path_length": 3.6925068496963913,
+  "diameter": 8,
+  "random_clustering": 0.010819963503439287,
+  "clustering_ratio": 55.965689572576196,
+  "tail_slope": -1.4379931286039336,
+  "top1pct_edge_endpoint_share": 0.06445927873608813,
+  "ego_degree": 347,
+  "mem_list_mb": 1.802942,
+  "mem_csr_mb": 5.401267
+}

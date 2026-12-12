@@ -1,0 +1,128 @@
+==============================================================================
+STEP 2 - CENTRALITY ANALYSIS  (lecture 9)
+==============================================================================
+Graph: n = 4,039  m = 88,234
+
+2.1  Computing the four centrality measures (all nodes, exact)
+    [degree took 0.0 s]
+    [betweenness (Brandes, exact) took 70.2 s]
+    [closeness (WF improved) took 18.5 s]
+    [eigenvector (power iteration) took 1.2 s]
+    -> wrote outputs/tables/centrality_all.csv  (4039 rows)
+
+2.1b  Cross-checks against independent implementations
+     degree      vs deg/(n-1) recomputed from the edge list : max |diff| = 5.55e-17
+     closeness   vs 1/(n-1) * sum(1/d) from scipy BFS      : max |diff| = 0.00e+00
+     eigenvector vs 300 power iterations of A              : max |diff| = 9.34e-08
+     betweenness vs an independent Brandes on 40 sources     : max |diff| = 2.27e-13
+     Ties in the top-10 tables are broken by node id, so the order is reproducible.
+
+2.2  Top 10 nodes per measure
+
+  degree        ----------------------------------------------------
+     1. node   107   degree       = 0.25879   degree = 1045
+     2. node  1684   degree       = 0.19614   degree = 792
+     3. node  1912   degree       = 0.18697   degree = 755
+     4. node  3437   degree       = 0.13546   degree = 547
+     5. node     0   degree       = 0.08593   degree = 347
+     6. node  2543   degree       = 0.07281   degree = 294
+     7. node  2347   degree       = 0.07207   degree = 291
+     8. node  1888   degree       = 0.06290   degree = 254
+     9. node  1800   degree       = 0.06067   degree = 245
+    10. node  1663   degree       = 0.05820   degree = 235
+
+  betweenness   ----------------------------------------------------
+     1. node   107   betweenness  = 0.48052   degree = 1045
+     2. node  1684   betweenness  = 0.33780   degree = 792
+     3. node  3437   betweenness  = 0.23612   degree = 547
+     4. node  1912   betweenness  = 0.22930   degree = 755
+     5. node  1085   betweenness  = 0.14902   degree = 66
+     6. node     0   betweenness  = 0.14631   degree = 347
+     7. node   698   betweenness  = 0.11533   degree = 68
+     8. node   567   betweenness  = 0.09631   degree = 63
+     9. node    58   betweenness  = 0.08436   degree = 12
+    10. node   428   betweenness  = 0.06431   degree = 115
+
+  closeness     ----------------------------------------------------
+     1. node   107   closeness    = 0.45970   degree = 1045
+     2. node    58   closeness    = 0.39740   degree = 12
+     3. node   428   closeness    = 0.39484   degree = 115
+     4. node   563   closeness    = 0.39391   degree = 91
+     5. node  1684   closeness    = 0.39361   degree = 792
+     6. node   171   closeness    = 0.37049   degree = 22
+     7. node   348   closeness    = 0.36992   degree = 229
+     8. node   483   closeness    = 0.36985   degree = 231
+     9. node   414   closeness    = 0.36954   degree = 159
+    10. node   376   closeness    = 0.36656   degree = 133
+
+  eigenvector   ----------------------------------------------------
+     1. node  1912   eigenvector  = 0.09541   degree = 755
+     2. node  2266   eigenvector  = 0.08698   degree = 234
+     3. node  2206   eigenvector  = 0.08605   degree = 210
+     4. node  2233   eigenvector  = 0.08517   degree = 222
+     5. node  2464   eigenvector  = 0.08428   degree = 202
+     6. node  2142   eigenvector  = 0.08419   degree = 221
+     7. node  2218   eigenvector  = 0.08416   degree = 205
+     8. node  2078   eigenvector  = 0.08414   degree = 204
+     9. node  2123   eigenvector  = 0.08367   degree = 203
+    10. node  1993   eigenvector  = 0.08353   degree = 203
+    -> wrote outputs/tables/centrality_top10.csv  (40 rows)
+
+2.3  Overlap of the top-10 lists
+ degree  betweenness  closeness  eigenvector
+     10            5          2            1
+      5           10          4            1
+      2            4         10            0
+      1            1          0           10
+
+2.4  Spearman rank correlation between measures (all 4,039 nodes)
+ degree  betweenness  closeness  eigenvector
+ 1.0000       0.7881     0.4300       0.5270
+ 0.7881       1.0000     0.4792       0.4133
+ 0.4300       0.4792     1.0000       0.4485
+ 0.5270       0.4133     0.4485       1.0000
+    -> wrote outputs/tables/centrality_rank_correlation.csv  (4 rows)
+
+2.5  Bridge nodes (high betweenness, low degree)
+     low-degree cut: degree <= 11 (bottom quartile), 1,041 nodes
+     1. node   860: degree 2 (pct 2), betweenness 0.05783 (pct 99.7)
+     2. node   594: degree 8 (pct 16), betweenness 0.02880 (pct 99.6)
+     3. node    34: degree 5 (pct 9), betweenness 0.00360 (pct 99.1)
+    -> wrote outputs/tables/bridge_nodes.csv  (3 rows)
+     thresholds used: degree <= Q1 = 11 (bottom quartile) AND betweenness in the top 1% (0.00312)
+     articulation points in the whole graph: 11; of the three bridge nodes, 1 is/are articulation points.
+     A high-betweenness broker and an articulation point are different things: the broker
+     carries many shortest paths, the articulation point is the single vertex whose
+     removal disconnects its component. The bridge nodes below are chosen by betweenness.
+     removing node   860 alone: 1 component(s), largest 4,038 (articulation point: False)
+     removing node   594 alone: 2 component(s), largest 3,979 (articulation point: True)
+     removing node    34 alone: 1 component(s), largest 4,038 (articulation point: False)
+     removing all three together: 1 component(s) -> 2 component(s), sizes [3977, 59]
+
+2.6  Spring layout, computed once and reused by later figures
+     cached layout found; graph checksum match = True
+     reusing cached layout (checksum and seed verified)
+    -> wrote outputs/figures/fig02_top_centrality_network.png
+    [layout of the 300-node subgraph took 0.7 s]
+    -> wrote outputs/figures/fig02b_top300_subgraph.png
+
+2.7  What the measures say
+     degree       vs eigenvector  rho = +0.527   moderately related
+     degree       vs betweenness  rho = +0.788   strongly related
+     degree       vs closeness    rho = +0.430   moderately related
+     betweenness  vs eigenvector  rho = +0.413   moderately related
+     betweenness  vs closeness    rho = +0.479   moderately related
+     closeness    vs eigenvector  rho = +0.448   moderately related
+
+     degree and eigenvector: rho = +0.527, so the two agree
+     on which nodes are big; eigenvector differs only in that it also rewards being
+     attached to other well-connected nodes, which re-orders nodes just below the top.
+     degree and betweenness: rho = +0.788. The three biggest
+     hubs (107, 1684, 3437) are also the three biggest brokers, which is why the two
+     rankings look similar here, but the top-10 lists still share only
+     5 of 10 members, and the bridge nodes below are nodes with
+     almost no degree that sit on a huge share of all shortest paths.
+     closeness is the weakest match to degree (rho = +0.430):
+     with an average shortest path of a few hops almost everybody is close to everybody,
+     so closeness mostly measures how far a node sits from the fringe of the graph.
+    -> wrote outputs/tables/summary_03_centrality.json

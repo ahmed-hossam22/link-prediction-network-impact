@@ -1,0 +1,26 @@
+{
+  "dataset": "ego-Facebook",
+  "dataset_url": "https://snap.stanford.edu/data/facebook_combined.txt.gz",
+  "sha256": "f41c026ed8af3cc3359f1ca5573d0605fb09ae0eefa34544b820fd8c6e2ef296",
+  "split_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "raw_rows": 88234,
+  "self_loops_removed": 0,
+  "duplicate_edges_removed": 0,
+  "n_nodes": 4039,
+  "n_edges": 88234,
+  "n_components_after_cleaning": 1,
+  "n_candidates": 84196,
+  "spanning_tree_edges": 4038,
+  "hidden_positives": 8823,
+  "train_edges": 79411,
+  "negatives": 8823,
+  "hidden_fraction": 0.0999954666001768,
+  "train_connected": true,
+  "seed": 42
+}

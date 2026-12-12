@@ -1,0 +1,263 @@
+{
+  "method": "adamic_adar",
+  "n_added": 882,
+  "n_candidates": 1356586,
+  "quota": 0.5,
+  "scenario_edges": {
+    "G1": 882,
+    "G2": 882,
+    "G3": 882
+  },
+  "scenario_cross_edges": {
+    "G1": 0,
+    "G2": 457,
+    "G3": 441
+  },
+  "uniform_control_cross_edges": 797,
+  "metrics": {
+    "G0": {
+      "edges": 88234.0,
+      "density": 0.010819963503439287,
+      "average_degree": 43.69101262688784,
+      "average_clustering": 0.6055467186200871,
+      "transitivity": 0.5191742775433075,
+      "average_shortest_path": 3.6925068496963913,
+      "modularity_Q": 0.8347311599777993,
+      "n_communities": 14.0,
+      "largest_community_share": 0.13716266402574895,
+      "gini_degree": 0.541412627027022,
+      "max_degree": 1045.0,
+      "diameter": 8.0,
+      "degree_assortativity": 0.06357722918564943,
+      "triangles": 1612010.0,
+      "internal_edge_share_recomputed_partition": 0.9614661015028221,
+      "fixed_partition_modularity": 0.8347311599777992,
+      "fixed_partition_internal_edge_share": 0.9614661015028221,
+      "fixed_partition_cross_edge_share": 0.03853389849717792
+    },
+    "G1": {
+      "edges": 89116.0,
+      "density": 0.010928121444936142,
+      "average_degree": 44.12775439465214,
+      "average_clustering": 0.6081622638338132,
+      "transitivity": 0.5416123428210441,
+      "average_shortest_path": 3.6923986917548945,
+      "modularity_Q": 0.8335534337085949,
+      "n_communities": 14.0,
+      "largest_community_share": 0.13716266402574895,
+      "gini_degree": 0.5452585473775311,
+      "max_degree": 1045.0,
+      "diameter": 8.0,
+      "degree_assortativity": 0.08085027789139809,
+      "triangles": 1737561.0,
+      "internal_edge_share_recomputed_partition": 0.9618587010188967,
+      "fixed_partition_modularity": 0.8337548219834365,
+      "fixed_partition_internal_edge_share": 0.9618474796893935,
+      "fixed_partition_cross_edge_share": 0.03815252031060645
+    },
+    "G2": {
+      "edges": 89116.0,
+      "density": 0.010928121444936142,
+      "average_degree": 44.12775439465214,
+      "average_clustering": 0.5888138149834887,
+      "transitivity": 0.5154818161040765,
+      "average_shortest_path": 3.6894239804795763,
+      "modularity_Q": 0.8306939873413813,
+      "n_communities": 15.0,
+      "largest_community_share": 0.13567714780886359,
+      "gini_degree": 0.5368515406493676,
+      "max_degree": 1045.0,
+      "diameter": 8.0,
+      "degree_assortativity": 0.06617662083140084,
+      "triangles": 1614887.0,
+      "internal_edge_share_recomputed_partition": 0.9566856681179586,
+      "fixed_partition_modularity": 0.8304833408023331,
+      "fixed_partition_internal_edge_share": 0.956719332106468,
+      "fixed_partition_cross_edge_share": 0.04328066789353202
+    },
+    "G3": {
+      "edges": 89116.0,
+      "density": 0.010928121444936142,
+      "average_degree": 44.12775439465214,
+      "average_clustering": 0.60802998502559,
+      "transitivity": 0.5309784849582023,
+      "average_shortest_path": 3.6905642987312532,
+      "modularity_Q": 0.8308426345113142,
+      "n_communities": 13.0,
+      "largest_community_share": 0.13716266402574895,
+      "gini_degree": 0.544905996486232,
+      "max_degree": 1045.0,
+      "diameter": 8.0,
+      "degree_assortativity": 0.07480396428663777,
+      "triangles": 1704582.0,
+      "internal_edge_share_recomputed_partition": 0.958974819336595,
+      "fixed_partition_modularity": 0.8292671656916824,
+      "fixed_partition_internal_edge_share": 0.9568988733785179,
+      "fixed_partition_cross_edge_share": 0.04310112662148213
+    },
+    "UNI": {
+      "edges": 89116.0,
+      "density": 0.010928121444936142,
+      "average_degree": 44.12775439465214,
+      "average_clustering": 0.57168102733488,
+      "transitivity": 0.5150999938346728,
+      "average_shortest_path": 3.282025020782389,
+      "modularity_Q": 0.827032014823272,
+      "n_communities": 17.0,
+      "largest_community_share": 0.13567714780886359,
+      "gini_degree": 0.5362179814406822,
+      "max_degree": 1045.0,
+      "diameter": 6.0,
+      "degree_assortativity": 0.06605313959285612,
+      "triangles": 1612474.0,
+      "internal_edge_share_recomputed_partition": 0.9521971363167108,
+      "fixed_partition_modularity": 0.8268311803368313,
+      "fixed_partition_internal_edge_share": 0.9529040800754074,
+      "fixed_partition_cross_edge_share": 0.04709591992459261
+    }
+  },
+  "spread_k10_p005": [
+    {
+      "p": 0.05,
+      "strategy": "top_degree",
+      "k": 10,
+      "scenario": "G0",
+      "mean_spread": 2156.36,
+      "ci95_halfwidth_of_mean": 6.42,
+      "coverage": 0.8729,
+      "paired_diff_vs_G0": 0.0,
+      "paired_ci95_halfwidth": 0.0,
+      "paired_significant": false
+    },
+    {
+      "p": 0.05,
+      "strategy": "top_degree",
+      "k": 10,
+      "scenario": "G1",
+      "mean_spread": 2156.41,
+      "ci95_halfwidth_of_mean": 6.42,
+      "coverage": 0.8729,
+      "paired_diff_vs_G0": 0.04,
+      "paired_ci95_halfwidth": 0.027,
+      "paired_significant": true
+    },
+    {
+      "p": 0.05,
+      "strategy": "top_degree",
+      "k": 10,
+      "scenario": "G2",
+      "mean_spread": 2188.82,
+      "ci95_halfwidth_of_mean": 6.52,
+      "coverage": 0.8807,
+      "paired_diff_vs_G0": 32.455,
+      "paired_ci95_halfwidth": 1.761,
+      "paired_significant": true
+    },
+    {
+      "p": 0.05,
+      "strategy": "top_degree",
+      "k": 10,
+      "scenario": "G3",
+      "mean_spread": 2157.43,
+      "ci95_halfwidth_of_mean": 6.43,
+      "coverage": 0.8729,
+      "paired_diff_vs_G0": 1.06,
+      "paired_ci95_halfwidth": 0.216,
+      "paired_significant": true
+    },
+    {
+      "p": 0.05,
+      "strategy": "top_degree",
+      "k": 10,
+      "scenario": "uniform",
+      "mean_spread": 2235.99,
+      "ci95_halfwidth_of_mean": 7.94,
+      "coverage": 0.965,
+      "paired_diff_vs_G0": 79.62,
+      "paired_ci95_halfwidth": 5.551,
+      "paired_significant": true
+    }
+  ],
+  "budget_sensitivity": [
+    {
+      "budget": 0.005,
+      "edges_added": 441,
+      "modularity_recomputed": 0.83405,
+      "modularity_fixed_partition": 0.83425,
+      "average_clustering": 0.60701,
+      "transitivity": 0.53115,
+      "average_shortest_path": NaN,
+      "gini_degree": 0.54339,
+      "max_degree": 1045
+    },
+    {
+      "budget": 0.01,
+      "edges_added": 882,
+      "modularity_recomputed": 0.83355,
+      "modularity_fixed_partition": 0.83375,
+      "average_clustering": 0.60816,
+      "transitivity": 0.54161,
+      "average_shortest_path": NaN,
+      "gini_degree": 0.54526,
+      "max_degree": 1045
+    },
+    {
+      "budget": 0.02,
+      "edges_added": 1765,
+      "modularity_recomputed": 0.83245,
+      "modularity_fixed_partition": 0.83264,
+      "average_clustering": 0.61016,
+      "transitivity": 0.56113,
+      "average_shortest_path": NaN,
+      "gini_degree": 0.54882,
+      "max_degree": 1045
+    }
+  ],
+  "quota_sensitivity": [
+    {
+      "quota": 0.0,
+      "edges_added": 882,
+      "cross_edges": 0,
+      "modularity_recomputed": 0.83355,
+      "modularity_fixed_partition": 0.83375,
+      "average_clustering": 0.60816,
+      "transitivity": 0.54161,
+      "internal_edge_share_fixed": 0.96185
+    },
+    {
+      "quota": 0.25,
+      "edges_added": 882,
+      "cross_edges": 220,
+      "modularity_recomputed": 0.83239,
+      "modularity_fixed_partition": 0.83146,
+      "average_clustering": 0.60824,
+      "transitivity": 0.53732,
+      "internal_edge_share_fixed": 0.95938
+    },
+    {
+      "quota": 0.5,
+      "edges_added": 882,
+      "cross_edges": 441,
+      "modularity_recomputed": 0.83084,
+      "modularity_fixed_partition": 0.82927,
+      "average_clustering": 0.60803,
+      "transitivity": 0.53098,
+      "internal_edge_share_fixed": 0.9569
+    },
+    {
+      "quota": 0.75,
+      "edges_added": 882,
+      "cross_edges": 662,
+      "modularity_recomputed": 0.8294,
+      "modularity_fixed_partition": 0.82707,
+      "average_clustering": 0.60781,
+      "transitivity": 0.52463,
+      "internal_edge_share_fixed": 0.95442
+    }
+  ],
+  "top1_hub_share": {
+    "G1": 0.12811791383219956,
+    "G2": 0.01473922902494331,
+    "G3": 0.409297052154195
+  }
+}

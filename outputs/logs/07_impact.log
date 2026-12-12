@@ -1,0 +1,103 @@
+==============================================================================
+STEP 6 - EXPERIMENT B: STRUCTURAL IMPACT OF THE RECOMMENDATIONS
+==============================================================================
+Graph: n = 4,039  m = 88,234   communities (original partition): 14
+Winning score from step 4: adamic_adar (AUC 0.9950 +- 0.0003 across splits, sd)
+Budget: 1% of |E| = 882 edges. That is a design assumption for the experiment, not a
+requirement in the proposal; the sensitivity tables cover 0.5% and 2%.
+G2 is a random TWO-HOP-CANDIDATE baseline: it draws from the Adamic-Adar candidate
+pool, so every one of its edges already shares a neighbour. It is not a uniform
+random non-edge policy; a separate uniform control is reported beside it.
+
+6.1  1,356,586 candidate pairs after removing existing edges and evaluation pairs
+     edges per scenario: 882
+       scenario   n  cross_community  intra_community
+             G1 882                0              882
+             G2 882              457              425
+             G3 882              441              441
+uniform control 882              797               85
+    -> wrote outputs/tables/impact_recommended_edges.csv  (3528 rows)
+
+6.2  Structural metrics, one row per scenario
+                                  metric           G0           G1           G2           G3      uniform
+                      average_clustering       0.6055       0.6082       0.5888       0.6080       0.5717
+                          average_degree      43.6910      44.1278      44.1278      44.1278      44.1278
+                   average_shortest_path       3.6925       3.6924       3.6894       3.6906       3.2820
+                    degree_assortativity       0.0636       0.0809       0.0662       0.0748       0.0661
+                                 density       0.0108       0.0109       0.0109       0.0109       0.0109
+                                diameter       8.0000       8.0000       8.0000       8.0000       6.0000
+                                   edges   88234.0000   89116.0000   89116.0000   89116.0000   89116.0000
+        fixed_partition_cross_edge_share       0.0385       0.0382       0.0433       0.0431       0.0471
+     fixed_partition_internal_edge_share       0.9615       0.9618       0.9567       0.9569       0.9529
+              fixed_partition_modularity       0.8347       0.8338       0.8305       0.8293       0.8268
+                             gini_degree       0.5414       0.5453       0.5369       0.5449       0.5362
+internal_edge_share_recomputed_partition       0.9615       0.9619       0.9567       0.9590       0.9522
+                 largest_community_share       0.1372       0.1372       0.1357       0.1372       0.1357
+                              max_degree    1045.0000    1045.0000    1045.0000    1045.0000    1045.0000
+                            modularity_Q       0.8347       0.8336       0.8307       0.8308       0.8270
+                           n_communities      14.0000      14.0000      15.0000      13.0000      17.0000
+                            transitivity       0.5192       0.5416       0.5155       0.5310       0.5151
+                               triangles 1612010.0000 1737561.0000 1614887.0000 1704582.0000 1612474.0000
+    -> wrote outputs/tables/impact_scenarios.csv  (18 rows)
+
+6.3  Diffusion under every scenario (common random numbers, identical seed sets)
+     Identical initial seeds for all scenarios, identical p, one shared activation draw
+     per original edge in a given run (independent draws only for added edges), and no
+     original edge removed. The activated set of every scenario must therefore contain
+     G0's in every trial, and the code asserts it for every strategy, k and p.
+     p = 0.01: monotonicity holds in every paired trial
+     p = 0.05: monotonicity holds in every paired trial
+     p = 0.1: monotonicity holds in every paired trial
+    -> wrote outputs/tables/impact_spread_paired.csv  (330 rows)
+
+     k = 10, seeds = top degree. CI columns are the half-width of the 95% CI of the
+     mean (1.96*sd/sqrt(200)); paired columns use the same estimator on the per-trial
+     differences. The significance flag is that interval excluding zero, nothing more.
+     p scenario  mean_spread  ci95_halfwidth_of_mean  coverage  paired_diff_vs_G0  paired_ci95_halfwidth  paired_significant
+0.0100       G0     302.3200                  7.7900    0.7407             0.0000                 0.0000               False
+0.0100       G1     314.6000                  7.1700    0.7414            12.2800                 2.9370                True
+0.0100       G2     305.8500                  7.8500    0.7454             3.5250                 1.5560                True
+0.0100       G3     320.6200                  7.2900    0.7486            18.3000                 3.3760                True
+0.0100  uniform     304.3100                  7.8000    0.7489             1.9900                 0.4060                True
+0.0500       G0    2156.3600                  6.4200    0.8729             0.0000                 0.0000               False
+0.0500       G1    2156.4100                  6.4200    0.8729             0.0400                 0.0270                True
+0.0500       G2    2188.8200                  6.5200    0.8807            32.4550                 1.7610                True
+0.0500       G3    2157.4300                  6.4300    0.8729             1.0600                 0.2160                True
+0.0500  uniform    2235.9900                  7.9400    0.9650            79.6200                 5.5510                True
+0.1000       G0    2943.7000                  8.3000    0.9032             0.0000                 0.0000               False
+0.1000       G1    2943.7000                  8.3000    0.9032             0.0000                 0.0000               False
+0.1000       G2    2984.5300                  8.4200    0.9146            40.8300                 2.9440                True
+0.1000       G3    2943.8200                  8.3000    0.9032             0.1150                 0.0500                True
+0.1000  uniform    3095.2500                  4.2900    0.9961           151.5500                 7.3360                True
+
+6.4  Sensitivity of the structural effect
+ budget  edges_added  modularity_recomputed  modularity_fixed_partition  average_clustering  transitivity  average_shortest_path  gini_degree  max_degree
+ 0.0050          441                 0.8340                      0.8343              0.6070        0.5312                    NaN       0.5434        1045
+ 0.0100          882                 0.8336                      0.8337              0.6082        0.5416                    NaN       0.5453        1045
+ 0.0200         1765                 0.8325                      0.8326              0.6102        0.5611                    NaN       0.5488        1045
+    -> wrote outputs/tables/impact_sensitivity_budget.csv  (3 rows)
+
+     quota sensitivity at the 1% budget (quota 0 is the standard policy)
+ quota  edges_added  cross_edges  modularity_recomputed  modularity_fixed_partition  average_clustering  transitivity  internal_edge_share_fixed
+0.0000          882            0                 0.8336                      0.8337              0.6082        0.5416                     0.9618
+0.2500          882          220                 0.8324                      0.8315              0.6082        0.5373                     0.9594
+0.5000          882          441                 0.8308                      0.8293              0.6080        0.5310                     0.9569
+0.7500          882          662                 0.8294                      0.8271              0.6078        0.5246                     0.9544
+    -> wrote outputs/tables/impact_sensitivity_quota.csv  (4 rows)
+    -> wrote outputs/figures/fig06_network_before_after.png
+    -> wrote outputs/figures/fig06b_spread_scenarios.png
+    -> wrote outputs/figures/fig06c_quota_sensitivity.png
+    -> wrote outputs/figures/fig06d_modularity_definitions.png
+
+6.5  Reading the impact
+     modularity_Q                     G0 0.83473   G1 0.83355   G2 0.83069   G3 0.83084   uniform 0.82703
+     fixed_partition_modularity       G0 0.83473   G1 0.83376   G2 0.83048   G3 0.82927   uniform 0.82683
+     average_clustering               G0 0.60555   G1 0.60816   G2 0.58881   G3 0.60803   uniform 0.57168
+     transitivity                     G0 0.51917   G1 0.54161   G2 0.51548   G3 0.53098   uniform 0.51510
+     average_shortest_path            G0 3.69251   G1 3.69240   G2 3.68942   G3 3.69056   uniform 3.28202
+     gini_degree                      G0 0.54141   G1 0.54526   G2 0.53685   G3 0.54491   uniform 0.53622
+     expected spread at k = 10, p = 0.05: G1 - G0 = +0.04 nodes (95% CI half-width 0.03)
+     The recomputed and fixed-partition modularities answer different questions: the
+     first moves if either the graph or the partition changes, the second moves only if
+     the graph does, because the partition is held at the step-3 solution.
+    -> wrote outputs/tables/summary_07_impact.json

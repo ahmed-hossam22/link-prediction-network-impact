@@ -1,0 +1,3 @@
+pair_type,n_hidden_positives,auc_vs_uniform_negatives,precision_at_10_restricted
+inside one community,8592,0.9957,0.2548
+crosses a community boundary,231,0.9832,0.0087

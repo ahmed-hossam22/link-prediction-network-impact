@@ -1,0 +1,8 @@
+==============================================================================
+STEP 0 - ACQUIRE THE RAW NETWORK (SNAP ego-Facebook)
+==============================================================================
+Raw file already present: /downloads/link-prediction-network-impact/data/raw/facebook_combined.txt
+Edge list lines: 88,234
+First line: 0 1   Last line: 4031 4038
+
+Expected for ego-Facebook: 4,039 nodes / 88,234 undirected edges.

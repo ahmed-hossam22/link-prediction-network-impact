@@ -1,0 +1,5 @@
+quota,edges_added,cross_edges,modularity_recomputed,modularity_fixed_partition,average_clustering,transitivity,internal_edge_share_fixed
+0.0,882,0,0.83355,0.83375,0.60816,0.54161,0.96185
+0.25,882,220,0.83239,0.83146,0.60824,0.53732,0.95938
+0.5,882,441,0.83084,0.82927,0.60803,0.53098,0.9569
+0.75,882,662,0.8294,0.82707,0.60781,0.52463,0.95442

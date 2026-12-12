@@ -1,0 +1,99 @@
+==============================================================================
+STEP 3 - COMMUNITY DETECTION  (lecture 10)
+==============================================================================
+Graph: n = 4,039  m = 88,234
+
+3.1  Louvain (greedy modularity, repeated aggregation)
+    [louvain took 0.5 s]
+     communities found: 14
+     modularity Q      : 0.8347
+     edges inside a community: 84,834 / 88,234  = 96.15%
+
+     community sizes (largest first)
+ community  size  share_of_nodes
+         0   554          0.1372
+         1   548          0.1357
+         2   457          0.1131
+         3   432          0.1070
+         4   423          0.1047
+         5   354          0.0876
+         6   323          0.0800
+         7   237          0.0587
+         8   226          0.0560
+         9   206          0.0510
+        10   127          0.0314
+        11    73          0.0181
+     ... 2 more communities, smallest 19 node(s)
+    -> wrote outputs/tables/community_sizes.csv  (14 rows)
+    -> wrote data/processed/communities.csv
+
+3.2  Significance check against 10 degree-preserving rewired graphs
+     each rewired graph keeps every node's degree and is shuffled with
+     double_edge_swap (the standard null model for modularity)
+     each rewired graph gets nswap = |E| = 88,234 successful double-edge swaps,
+     one swap per edge: enough mixing to destroy community structure while keeping
+     every degree exactly, and cheap enough to repeat ten times.
+    [rewire 1 took 1.0 s]
+     rewired_1: Q = 0.1143   communities =   9   internal share = 24.38%
+    [rewire 2 took 1.0 s]
+     rewired_2: Q = 0.1142   communities =   9   internal share = 25.42%
+    [rewire 3 took 1.0 s]
+     rewired_3: Q = 0.1145   communities =   8   internal share = 26.49%
+    [rewire 4 took 1.1 s]
+     rewired_4: Q = 0.1171   communities =   9   internal share = 26.11%
+    [rewire 5 took 1.0 s]
+     rewired_5: Q = 0.1168   communities =   8   internal share = 28.31%
+    [rewire 6 took 1.0 s]
+     rewired_6: Q = 0.1128   communities =  10   internal share = 25.00%
+    [rewire 7 took 1.1 s]
+     rewired_7: Q = 0.1158   communities =  10   internal share = 23.92%
+    [rewire 8 took 1.0 s]
+     rewired_8: Q = 0.1148   communities =  10   internal share = 24.78%
+    [rewire 9 took 1.0 s]
+     rewired_9: Q = 0.1155   communities =   9   internal share = 23.24%
+    [rewire 10 took 1.0 s]
+     rewired_10: Q = 0.1142   communities =   9   internal share = 24.36%
+    -> wrote outputs/tables/modularity_vs_rewired.csv  (14 rows)
+
+     real Q                  = 0.8347
+     null Q over 10 rewired graphs = 0.1150 +- 0.0013  (range 0.1128 to 0.1171)
+     Monte Carlo p-value     = (0 + 1) / (10 + 1) = 0.0909
+     With 10 rewired graphs the smallest attainable p-value is 1/11 = 0.0909, which is above 0.05: this
+     experiment cannot establish significance at the 5% level. What it establishes is
+     that the null never comes close -- the largest rewired Q (0.1171)
+     is still 7.1x smaller than the real one. The z-score (551.0) is descriptive only.
+
+     Two different comparisons, kept separate on purpose:
+       (a) the ORIGINAL partition scored on each rewired graph: 22.02% of edges internal
+       (b) each rewired graph's OWN best partition: 25.20% internal
+     The original network sits at 96.15%. (a) asks how well the real
+     partition survives a shuffle of the edges; (b) asks how much modular structure a
+     degree-preserving random graph has at all. Different questions, different numbers.
+     Analytic expectation for a degree-preserving random graph with these community
+     volumes: 12.67%.
+
+3.2b  Mixing sensitivity: does the null depend on the swap count?
+    [rewire 0.25x took 0.3 s]
+     0.25x |E| = 22,058 swaps -> Q = 0.48225
+    [rewire 1x took 1.2 s]
+     1x |E| = 88,234 swaps -> Q = 0.11495
+    [rewire 4x took 3.9 s]
+     4x |E| = 352,936 swaps -> Q = 0.11359
+    -> wrote outputs/tables/community_mixing_sensitivity.csv  (3 rows)
+     At a quarter of a swap per edge the graph is not mixed at all (Q = 0.4823),
+     so an under-shuffled null would look far too modular. From one swap per edge to four
+     the null Q moves by only 0.0014, against a gap of 0.7211 to the real
+     graph, so one swap per edge is enough for this conclusion. Convergence is not proved,
+     only this sensitivity check, and the report says so.
+    -> wrote outputs/figures/fig03_communities_network.png
+
+3.3  Structural assortative mixing (not content homophily)
+     This measures how often an edge stays inside a community. It is structural
+     assortative mixing, not attribute homophily: this dataset carries no content,
+     belief, exposure or interaction data, so nothing here can show that people in a
+     community think alike or only see each other's posts.
+     96.15% of edges stay inside a community (84,834 of 88,234); 3.85% leave it
+    -> wrote outputs/tables/community_porosity.csv  (14 rows)
+     most closed community : C9 with 99.8% of its edge endpoints inside
+     most porous community : C13 with 82.7% inside
+    -> wrote outputs/tables/summary_04_communities.json

@@ -1,0 +1,106 @@
+{
+  "rank_correlation": {
+    "degree": {
+      "degree": 0.9999999999999998,
+      "betweenness": 0.7881420136827878,
+      "closeness": 0.4300193364017591,
+      "eigenvector": 0.5270328546581795
+    },
+    "betweenness": {
+      "degree": 0.7881420136827877,
+      "betweenness": 0.9999999999999998,
+      "closeness": 0.47915683966326583,
+      "eigenvector": 0.41331114272460107
+    },
+    "closeness": {
+      "degree": 0.4300193364017591,
+      "betweenness": 0.4791568396632659,
+      "closeness": 1.0,
+      "eigenvector": 0.44845371029507
+    },
+    "eigenvector": {
+      "degree": 0.5270328546581794,
+      "betweenness": 0.4133111427246011,
+      "closeness": 0.44845371029507,
+      "eigenvector": 1.0
+    }
+  },
+  "top10_degree": [
+    0,
+    107,
+    1663,
+    1684,
+    1800,
+    1888,
+    1912,
+    2347,
+    2543,
+    3437
+  ],
+  "top10_betweenness": [
+    0,
+    58,
+    107,
+    428,
+    567,
+    698,
+    1085,
+    1684,
+    1912,
+    3437
+  ],
+  "top10_closeness": [
+    58,
+    107,
+    171,
+    348,
+    376,
+    414,
+    428,
+    483,
+    563,
+    1684
+  ],
+  "top10_eigenvector": [
+    1912,
+    1993,
+    2078,
+    2123,
+    2142,
+    2206,
+    2218,
+    2233,
+    2266,
+    2464
+  ],
+  "top10_overlap_degree_betweenness": 5,
+  "bridge_nodes": [
+    {
+      "node": 860,
+      "degree": 2,
+      "betweenness": 0.05782590687091137,
+      "degree_percentile": 1.8568952711067097,
+      "betweenness_percentile": 99.70289675662293
+    },
+    {
+      "node": 594,
+      "degree": 8,
+      "betweenness": 0.028803198163516577,
+      "degree_percentile": 16.192126764050506,
+      "betweenness_percentile": 99.55434513493438
+    },
+    {
+      "node": 34,
+      "degree": 5,
+      "betweenness": 0.0036020881281963665,
+      "degree_percentile": 9.036890319385988,
+      "betweenness_percentile": 99.05917306263927
+    }
+  ],
+  "components_after_removing_bridges": 2,
+  "max_component_after_removing_bridges": 3977,
+  "max_degree": 1045,
+  "max_degree_node": 107,
+  "max_betweenness": 0.4805180785560145,
+  "max_betweenness_node": 107
+}

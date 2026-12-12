@@ -1,0 +1,85 @@
+==============================================================================
+STEP 4 - LINK PREDICTION  (lecture 6)
+==============================================================================
+Full network: n = 4,039  m = 88,234
+Experiment A (predictive). Every score below is computed on a training graph that
+does not contain the hidden edges, and no evaluation pair is ever an edge of a graph
+that a score is computed on.
+
+     split seed 42: 8,823 hidden, 8,823 negatives, train m = 79,411, connected = True
+     split seed 43: 8,823 hidden, 8,823 negatives, train m = 79,411, connected = True
+     split seed 44: 8,823 hidden, 8,823 negatives, train m = 79,411, connected = True
+     split seed 45: 8,823 hidden, 8,823 negatives, train m = 79,411, connected = True
+     split seed 46: 8,823 hidden, 8,823 negatives, train m = 79,411, connected = True
+     all five splits come from src/splits.py, so the rule is identical by construction
+    [split 42 took 7.7 s]
+     split 42: Adamic-Adar AUC 0.9953, Precision@10 0.2565
+    [split 43 took 7.1 s]
+     split 43: Adamic-Adar AUC 0.9951, Precision@10 0.2540
+    [split 44 took 7.2 s]
+     split 44: Adamic-Adar AUC 0.9947, Precision@10 0.2576
+    [split 45 took 7.1 s]
+     split 45: Adamic-Adar AUC 0.9951, Precision@10 0.2518
+    [split 46 took 7.0 s]
+     split 46: Adamic-Adar AUC 0.9946, Precision@10 0.2503
+
+4.1  Main split (seed 42)
+ rank           method    auc  average_precision  precision_at_5  precision_at_10  precision_at_20  recall_at_10  user_average_precision  n_users_evaluated  correct_slots  unique_correct_edges  is_baseline
+    1      adamic_adar 0.9953             0.9942          0.3445           0.2565           0.1776        0.5489                  0.4518               3198           8202                  5558        False
+    2          jaccard 0.9946             0.9930          0.3245           0.2488           0.1737        0.5100                  0.4202               3198           7956                  4869        False
+    3 common_neighbors 0.9945             0.9924          0.3330           0.2509           0.1748        0.5346                  0.4351               3198           8025                  5489        False
+    4   degree_product 0.8308             0.8459          0.0041           0.0061           0.0091        0.0065                  0.0134               3198            195                   195         True
+    5           random 0.4937             0.4971          0.0014           0.0016           0.0017        0.0022                  0.0032               3198             51                    51         True
+    -> wrote outputs/tables/link_prediction_results.csv  (5 rows)
+    -> wrote outputs/tables/link_prediction_splits.csv  (5 rows)
+
+4.2  Across 5 independent splits (mean +- sd)
+          method  auc_mean  auc_sd  precision_at_10_mean  precision_at_10_sd  recall_at_10_mean  average_precision_mean
+     adamic_adar    0.9950  0.0003                0.2540              0.0031             0.5457                  0.9937
+common_neighbors    0.9941  0.0003                0.2484              0.0029             0.5285                  0.9919
+         jaccard    0.9939  0.0004                0.2474              0.0029             0.5076                  0.9918
+  degree_product    0.8274  0.0052                0.0060              0.0008             0.0069                  0.8417
+          random    0.4937  0.0000                0.0015              0.0001             0.0024                  0.4971
+     users with at least one hidden edge: 3,198 of 4,039
+     Precision@K divides the correct slots by K; the user-level recall and average
+     precision divide by the number of edges that user is actually missing.
+
+4.3  Community structure and the predictions of adamic_adar
+     partition detected on the TRAINING graph: 17 communities, so this
+     is not a post-hoc partition of the full network.
+     correct slots: 8,202   unique undirected edges: 5,558 of 8,823 hidden (63.0% recall)
+     of those unique edges, 5,482 (98.63%) are inside one community
+     for reference, 97.38% of all hidden positives are inside one community
+
+4.4  Hard-negative experiment: non-edges exactly two hops apart
+     every hard negative verified: not an edge of the original graph, not a hidden
+     positive, no self-loop, unique, exactly two hops apart in the training graph
+     (random-walk sampler, so not uniform over valid two-hop non-edges)
+     sampled 8,823 two-hop non-edges (same size as the uniform set)
+          method  auc_uniform_negatives  auc_two_hop_negatives    drop
+common_neighbors                 0.9945                 0.8616  0.1329
+         jaccard                 0.9946                 0.8297  0.1648
+     adamic_adar                 0.9953                 0.8694  0.1260
+  degree_product                 0.8308                 0.7989  0.0319
+          random                 0.4937                 0.4976 -0.0040
+    -> wrote outputs/tables/link_prediction_hard_negatives.csv  (5 rows)
+     Uniform non-edges in a graph this dense are mostly three or more hops away, so they
+     are easy to separate and the uniform AUC is inflated. Against two-hop non-edges the
+     triangle scores fall but stay well above the baselines, and the gaps between them
+     open up, which is the comparison that actually ranks them.
+
+4.5  What a bridging-only recommendation list would cost
+                   pair_type  n_hidden_positives  auc_vs_uniform_negatives  precision_at_10_restricted
+        inside one community                8592                    0.9957                      0.2548
+crosses a community boundary                 231                    0.9832                      0.0087
+     unrestricted top-10 list: 0.2565
+    -> wrote outputs/tables/link_prediction_diversity.csv  (2 rows)
+    -> wrote outputs/figures/fig04_auc_comparison.png
+    -> wrote outputs/figures/fig04b_roc_curves.png
+    -> wrote outputs/figures/fig04c_hard_negatives.png
+
+4.6  Reading the table: adamic_adar wins on AUC and on the short lists, and the ordering
+     survives all five splits, so it is not a split artefact. The baselines are far
+     behind on the per-user measures: the degree product ranks roughly correctly but
+     suggests the same hubs to everybody, which is why its Precision@10 is ~0.006.
+    -> wrote outputs/tables/summary_05_link_prediction.json

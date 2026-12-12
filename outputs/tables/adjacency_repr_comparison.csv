@@ -1,0 +1,5 @@
+operation,adjacency_list,sparse_csr_matrix,better,measurement
+memory footprint,1.80 MB,5.40 MB,list,single build
+sum of degrees (1 call),0.111 ms,0.177 ms,list,best of 5
+neighbour test (per query),0.90 us,7.12 us,list,best of 5
+common neighbours (per pair),3.97 us,105.44 us,list,best of 5

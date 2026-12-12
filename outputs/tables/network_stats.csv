@@ -1,0 +1,17 @@
+metric,value,note
+nodes |V|,"4,039",people in the network
+edges |E|,"88,234",friendship pairs (undirected)
+density,0.010820,share of possible pairs that are edges
+average degree <k>,43.691,mean friends per person
+median degree,25.0,half the people have fewer
+min / max degree,1 / 1045,"the biggest hub is node 107, with 1045 friends"
+degree standard deviation,52.41,spread around the mean
+average clustering coefficient,0.6055,mean share of a person's friends who are friends
+global transitivity,0.5192,closed triangles / connected triples
+triangles,"1,612,010",closed friend triangles
+degree assortativity,0.0636,tendency of similar-degree nodes to link
+connected components,1,"largest holds 4,039 nodes"
+average shortest path,3.693,mean hops between reachable pairs
+diameter,8,longest shortest path
+"expected clustering of a G(n,p) graph",0.01082,"same n and m, edges placed at random"
+clustering / random expectation,56.0x,how far the graph is from random mixing

@@ -1,0 +1,24 @@
+==============================================================================
+BUILDING THE FINAL REPORT
+==============================================================================
+    -> wrote outputs/figures/shot_01_preprocess.png
+    -> wrote outputs/figures/shot_02_graph_model.png
+    -> wrote outputs/figures/shot_03_centrality.png
+    -> wrote outputs/figures/shot_04_communities.png
+    -> wrote outputs/figures/shot_05_link_prediction.png
+    -> wrote outputs/figures/shot_06_diffusion.png
+    -> wrote outputs/figures/shot_07_impact.png
+    -> wrote outputs/figures/fig00_cover_glyph.png
+building: discovery pass
+wrote /downloads/link-prediction-network-impact/report/_discovery.docx
+     45 headings, 19 figures, 29 tables
+building: contents pass
+wrote /downloads/link-prediction-network-impact/report/_contents.docx
+wrote /downloads/link-prediction-network-impact/report/_contents.pdf
+     page map: 93 of 93 entries, 49 pages, front matter ends on page 6, 0 unresolved
+building: final pass
+wrote /downloads/link-prediction-network-impact/report/Link_Prediction_and_Network_Impact_FINAL_Report.docx
+wrote /downloads/link-prediction-network-impact/report/Link_Prediction_and_Network_Impact_FINAL_Report.pdf
+     page map: 93 of 93 entries, 49 pages, front matter ends on page 6, 0 unresolved
+     page-number check: 0 of 93 entries moved between passes
+final: Link_Prediction_and_Network_Impact_FINAL_Report.docx and Link_Prediction_and_Network_Impact_FINAL_Report.pdf

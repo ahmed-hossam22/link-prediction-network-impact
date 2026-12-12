@@ -1,0 +1,6 @@
+method,auc_uniform_negatives,auc_two_hop_negatives,drop
+common_neighbors,0.9945,0.8616,0.1329
+jaccard,0.9946,0.8297,0.1648
+adamic_adar,0.9953,0.8694,0.126
+degree_product,0.8308,0.7989,0.0319
+random,0.4937,0.4976,-0.004
