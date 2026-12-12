@@ -15,15 +15,15 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-`run_all.py` runs the ten scripts in order and writes every table, figure, log,
-the DOCX/PDF report and the Arabic study guide, then a reproducibility manifest
+`run_all.py` runs the pipeline scripts in order and writes every table, figure, log,
+the DOCX/PDF report, then a reproducibility manifest
 (`outputs/reproducibility_manifest.json`) with the dataset checksum, library
 versions, seeds, parameters, per-phase status and runtime. Every stochastic step
 is seeded. Exact betweenness centrality is the only step that takes minutes;
 everything else takes seconds.
 
 External dependencies beyond pip: LibreOffice headless for the DOCX -> PDF
-conversion, and an Arabic-capable font for the study guide. If LibreOffice is
+conversion. If LibreOffice is
 missing the DOCX is still written and the failure is logged.
 
 Unit tests: `python -m pytest tests -q` (25 tests).
@@ -54,7 +54,6 @@ src/                 00_download_data.py   acquire the network
                      06_diffusion.py       Step 5
                      07_impact.py          Step 6
                      08_report.py          DOCX + PDF report
-                     09_study_guide.py     Arabic study guide
                      config.py utils.py diffusion_lib.py
                      study_content_a|b|c.py
 outputs/tables/      every table as CSV, plus one JSON summary per step
@@ -102,8 +101,6 @@ run_all.py           the whole pipeline
   tables, the full console logs, configuration and seeds). 19 figures and 29
   tables, each captioned and numbered from the section it sits in, and a rendered
 execution log for every phase.
-* `report/شرح_المشروع_بالعربي_Link_Prediction.docx` and `.pdf` - the Egyptian
-  colloquial study guide for the discussion.
 * `VALIDATION_REPORT.md` - what was tested, the actual test output, and what was
   not verified.
 * `REQUIREMENTS_CHECKLIST.md` - every proposal requirement mapped to its code,
