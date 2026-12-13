@@ -72,35 +72,3 @@ report/             the written report (DOCX and PDF)
 docs/               validation report, changelog, requirements checklist, pipeline notes
 run_all.py          runs the whole pipeline in order
 ```
-
-## How to run it
-
-```bash
-pip install -r requirements.txt
-python run_all.py
-```
-
-Every stochastic step is seeded, so the run is reproducible. Exact betweenness
-centrality is the slowest step (about 100 seconds); everything else takes seconds.
-Building the report also needs LibreOffice headless for the DOCX to PDF conversion.
-Unit tests: `python -m pytest tests -q`.
-
-The delivered run is recorded in `outputs/reproducibility_manifest.json`: run id
-`2026-12-12T17:13:06`, a clean start with empty outputs, 9 of 9 phases successful.
-
-## The report
-
-`report/Link_Prediction_and_Network_Impact_FINAL_Report.pdf` (49 pages) and the same
-report as DOCX. It covers the dataset, the six steps, the evaluation, the
-limitations and the conclusions, with the full console output in an appendix.
-
-## Scope notes
-
-* Steps 1, 2, 3, 5 and the structural experiment analyse the complete network; every
-  predictive metric in the link-prediction step is computed on the training graph only.
-* Hidden edges are drawn only from non-spanning-tree edges; the report states that
-  this makes the measured recall potentially optimistic rather than conservative.
-* The uniform random non-edge control excludes the evaluation negatives of the
-  link-prediction step, so it is uniform over the remaining pairs.
-* The course lecture numbering used in the report follows the student's own lecture
-  files: link prediction = 6, graph theory = 8, centrality = 9, community detection = 10.
